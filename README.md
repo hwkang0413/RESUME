@@ -49,7 +49,7 @@ An AI agent that recommends departments for civil complaints and filters abusive
 ### Other Projects
 
 - [Battery SOC Estimation with EKF](https://github.com/hwkang0413/battery-soc-estimation-ekf)
-- [LKAS Cybersecurity TARA](https://github.com/hwkang0413/lkas-cybersecurity-tara)
+- LKAS Cybersecurity TARA (private repository)
 - [Server Workload Automation](https://github.com/hwkang0413/server-workload-automation)
 
 ## Skills
