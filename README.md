@@ -6,7 +6,7 @@
 |---|---|
 | **Focus** | Low-power AI, time-series modeling, autonomous systems |
 | **Main tools** | Python, PyTorch, ROS 2 |
-| **Contact** | cosmos041389@gmail.com |
+| **Contact** | hwkang0413@gmail.com |
 
 ## Overview
 
