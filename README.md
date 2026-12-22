@@ -1,121 +1,82 @@
-## "저전력 Physical AI로 제조·물류 산업의 혁신을 만들어내는 엔지니어를 꿈꿉니다." 
+# Hyunwoo Kang
 
-안녕하세요, 강현우입니다. 
+> AI engineer working toward low-power physical AI for manufacturing and logistics.
 
-저는 **저전력 AI 관점에서 시계열 처리 및 자율시스템 문제를 연구·구현해온 AI 엔지니어**입니다. <br>
-Spiking Neural Network 기반 다변량 시계열 예측, 자율주행 파이프라인, 실시간 객체 탐지와 AI Agent 시스템에 이르기까지 <br>
-실제 제약 조건 하에서의 성능 개선에 집중해왔습니다. <br> 
+| | |
+|---|---|
+| **Focus** | Low-power AI, time-series modeling, autonomous systems |
+| **Main tools** | Python, PyTorch, ROS 2 |
+| **Contact** | cosmos041389@gmail.com |
 
-• 👥 팀 기반 프로젝트 경험 다수 <br>
-• 📆 명확한 마감 기한 하에서 결과를 만들어 내는 개발 방식 선호
+## Overview
 
----
+I study and build time-series and autonomous systems from the perspective of low-power AI. My work covers multivariate forecasting with Spiking Neural Networks, autonomous driving pipelines, real-time object detection, and AI agents, with a focus on improving performance under practical constraints.
 
-### 🚀 프로젝트 및 경험
+- Experienced in team projects
+- Comfortable delivering results against fixed deadlines
 
-**1. 다변량 시계열 예측을 위한 채널 유사성 기반 스파이크 인코딩 기법 연구**
+## Projects
 
- 1) 시계열 데이터 내 다중 채널 간 관계를 유사성을 기반으로 모델링 <br>
- • Spiking Neural Network 기반 시계열 예측 선행 연구의 채널 관계 미활용 문제 인식 <br>
- • 어텐션 메커니즘 기반 채널 관계 모델링을 통해 다변량 시계열 내 채널 관계 정량화
+### [SNN Channel Similarity Encoding](https://github.com/hwkang0413/snn-channel-similarity-encoding)
 
- 2) SNN에 필수적인 스파이크 인코딩 단계에 결합하여 최대 11.1%의 예측 정확도 개선 <br>
- • STE 기반 채널 유사도 정보를 스파이크 형태로 변환 및 스파이크 인코딩에 결합 <br>
- • 채널 정보의 결합으로 기존 스파이크 인코딩 방법의 정보 손실 문제 해결
+Spike encoding based on channel similarity for multivariate time-series forecasting.
 
-<br>
+- Modeled the relationships between channels with attention, which earlier SNN forecasting work did not use.
+- Converted channel similarity into spikes with a straight-through estimator and combined it with the spike encoding, improving forecasting accuracy by **up to 11.1%**.
 
-**2. CARLA 기반 시뮬레이션 환경에서 인지-계획-제어 통합 자율주행 파이프라인 개발**
+### [CARLA ROS 2 Autonomous Driving](https://github.com/hwkang0413/carla-ros2-autonomous-driving)
 
- 1) 장애물 회피 및 조향 안정성 향상을 고려한 로컬 경로 생성 로직 설계 <br>
- • 전방의 다중 장애물 분포 기반으로 회피 방향을 판단해 안전한 주행 경로 생성 <br>
- • Look-ahead 거리 및 곡률 파라미터 조정을 통해 회전 구간에서 조향 안정성 향상
- 
- 2) 자율주행 차량의 주행 과정에서 생성되는 로컬 경로 시각화 <br>
- • 로컬 경로를 Path 메시지로 발행, RViz에서 주행 차량의 실시간 경로 추종 과정 확인 <br>
- • 플래너·제어 모듈 디버깅 및 주행 거동 검증에 활용
+A perception, planning, and control pipeline in the CARLA simulator.
 
-<br>
+- Designed local path generation that chooses an avoidance direction from the obstacles ahead.
+- Tuned the look-ahead distance and curvature parameters for stable steering in turns.
+- Published the local path to RViz to debug the planner and controller in real time.
 
-**3. 영상 데이터에 대한 고정밀·저지연 2D 객체 탐지 모델 구현 및 성능 검증**
+### [ADAS YOLO Object Detection](https://github.com/hwkang0413/adas-yolo-object-detection)
 
- 1) ADAS의 고정밀·저지연 요구조건을 만족하기 위해 YOLO11 아키텍처의 규모 별 평가 및 분석 <br>
- • 모델 규모 별 추론 속도와 정확도 간 트레이드오프를 정량적으로 비교 <br>
- • ADAS 실시간 제약 조건 충족 가능한 최적 모델로 YOLO11-Large 도출
+Accurate, low-latency 2D object detection for driver assistance.
 
- 2) mAP@50-95 기준 0.887 달성 및 추론 과정에서 목표치 대비 처리 속도 7.5배 개선 <br>
- • TensorRT 기반 FP16 최적화 적용, 정확도 유지 상태에서 실시간 처리 수준 추론 속도 확보 <br>
- • GPU 환경 기준 초당 150 프레임 처리 성능 달성
+- Compared YOLO11 models by speed and accuracy and selected YOLO11-Large.
+- Reached **0.887 mAP@50-95** and about **150 FPS** on a GPU with TensorRT FP16, 7.5 times the target speed.
 
-<br>
+### [Civil Complaint AI Agent](https://github.com/hwkang0413/civil-complaint-ai-agent)
 
-**4. AI Agent 기반 민원 부서 추천·악성 민원 필터링 시스템 개발**
+An AI agent that recommends departments for civil complaints and filters abusive ones.
 
- 1) 민원 내용을 수집·분석하여 배정 담당자에게 추천 부서를 제시하는 End-to-End 파이프라인 구현 <br>
- • LLM 임베딩과 VectorDB 유사도 검색을 활용, 과거 민원 기반 부서 추천 기능 구현 <br>
- • 대구 달서구 온라인 민원 데이터 대상으로 Zero-shot 정확도 78.64% 달성
+- Built an end-to-end pipeline that uses LLM embeddings and vector search over past complaints, with **78.64% zero-shot accuracy** on data from Dalseo-gu, Daegu.
+- Blurred abusive content and blocked repeated complaints to protect the officers who read them.
 
- 2) 민원 담당자가 악성 민원에 직접적으로 노출되지 않도록 심리적 완충 기능 구현 <br>
- • 욕설과 희롱, 비꼼 등 부정적 내용을 사전에 감지 후 일시적 흐림 처리 <br>
- • 중복 민원 이력 파악 후 사전 차단을 통해 민원 담당자의 업무 효율성 향상
+### Other Projects
 
----
+- [Battery SOC Estimation with EKF](https://github.com/hwkang0413/battery-soc-estimation-ekf)
+- [LKAS Cybersecurity TARA](https://github.com/hwkang0413/lkas-cybersecurity-tara)
+- [Server Workload Automation](https://github.com/hwkang0413/server-workload-automation)
 
-### 🏗️ 핵심 기술 스택
+## Skills
 
-Deep Learning Framework <br>
-• PyTorch ⭐ <br>
-• Tensorflow
+| Area | Tools |
+|---|---|
+| Deep learning | **PyTorch**, TensorFlow |
+| Robotics and simulation | **ROS 2**, CARLA |
+| Programming languages | **Python**, C/C++ |
+| Computer vision | OpenCV, Ultralytics |
+| Optimization | TensorRT, CUDA |
+| Databases | Qdrant, PostgreSQL |
+| Deployment | Docker |
 
-Robotics <br>
-• ROS2 ⭐
+## Awards
 
-Programming Language <br>
-• Python ⭐ <br>
-• C/C++
+| Date | Award |
+|---|---|
+| Jan 2026 | Grand Prize, Future Mobility track, Daegu Innovation Academy |
+| Nov 2025 | Grand Prize, Upstage AI Agent Hackathon |
+| Feb 2025 | Excellence Award (undergraduate), Korea Software Congress 2024 |
+| Jul 2024 | Outstanding Presentation Paper Award, Korea Computer Congress 2024 |
+| Jul 2023 | Encouragement Award, Digital Contents Society 2023 |
 
-Computer Vision <br>
-• OpenCV <br>
-• Ultralytics
+## Experience
 
-Simulation <br>
-• CARLA <br>
-
-Optimization <br>
-• TensorRT <br>
-• CUDA
-
-Database <br>
-• Qdrant (Vector Database) <br>
-• PostgreSQL 
-
-Deployment <br>
-• Docker
-
----
-
-### 🏃‍♂️ 주요 활동 및 자격증
-
-#### 🏆 수상 이력
-
-🥇 2026.01 대구시 혁신아카데미 미래모빌리티 분야 대상 <br>
-🥇 2025.11 Upstage AI Agent 해커톤 대상 <br>
-🥈 2025.02 한국소프트웨어종합학술대회 2024 우수상 (학부생 부문) <br>
-🏅 2024.07 한국컴퓨터종합학술대회 2024 우수발표논문상 <br>
-🥉 2023.07 한국디지털콘텐츠학회 2023 장려상
-
-#### 🌐 대내외 활동
-
-🎓 2025.09 ~ 2025.12 대구시 혁신아카데미 미래모빌리티 교육 <br>
-🔬 2023.01 ~ 2023.02 한국전자통신연구원 동계연수생
-
-#### 🪪 자격증
-
-(placeholder)
-
----
-
-### 👤 연락처
-
-☎️ [removed] <br>
-📧 cosmos041389@gmail.com
+| Period | Activity |
+|---|---|
+| Sep 2025 – Dec 2025 | Future Mobility program, Daegu Innovation Academy |
+| Jan 2023 – Feb 2023 | Winter trainee, Electronics and Telecommunications Research Institute (ETRI) |
